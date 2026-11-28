@@ -667,9 +667,9 @@
     renderStats();
   }
 
-  /* career rank from total LV: projects + activities + certificates + 1/3 of game achievements (rounded down) */
+  /* career rank from total LV: projects + activities + certificates + 1 per 5 game achievements (rounded down) */
   const GAME_N = typeof GAMES !== "undefined" ? GAMES.length : 0;
-  const GAME_LV = Math.floor(GAME_N / 3);
+  const GAME_LV = Math.floor(GAME_N / 5);
   function lvTotal() { return PROJECTS.length + ACTIVITIES.length + CERTS.length + GAME_LV; }
   const RANKS = [
     { name: "Junior", min: 1, max: 25, color: "#9aa1b0" },

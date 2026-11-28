@@ -69,7 +69,7 @@
     lv: () => {
       const { lv, r } = S.rank();
       line(`<b>LV ${lv}</b> · <span class="tg">${esc(r.name)}</span> (LV ${r.min}–${r.max})`);
-      line(`${tx("ผลงาน", "projects")} ${PROJECTS.length} + ${tx("กิจกรรม", "activities")} ${ACTIVITIES.length} + ${tx("ใบประกาศ", "certificates")} ${CERTS.length}${typeof GAMES !== "undefined" ? ` + ⅓ ${tx("ความสำเร็จเกม", "game achievements")} ${GAMES.length} (+${Math.floor(GAMES.length / 3)})` : ""}`, "dim");
+      line(`${tx("ผลงาน", "projects")} ${PROJECTS.length} + ${tx("กิจกรรม", "activities")} ${ACTIVITIES.length} + ${tx("ใบประกาศ", "certificates")} ${CERTS.length}${typeof GAMES !== "undefined" ? ` + ${tx("ความสำเร็จเกม", "game achievements")} ${GAMES.length} ÷ 5 (+${Math.floor(GAMES.length / 5)})` : ""}`, "dim");
     },
     rank: () => CMDS.lv(),
     drone: () => {

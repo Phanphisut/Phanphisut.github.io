@@ -48,8 +48,8 @@ P(0,ground,W,H-ground,"#0c1a24");for(let x=0;x<W;x++)P(x,ground,1,1+Math.floor(r
 <script>
 // numbers come from assets/data.js so the card always matches the site
 const RANKS = [["Junior",1,25],["Mid Junior",26,50],["Senior",51,100],["Manager",101,200],["CEO",201,1000]];
-const GN = typeof GAMES !== "undefined" ? GAMES.length : 0;   // ความสำเร็จเกม นับ 1 LV ต่อ 3 เกม (ตรงกับ site.js)
-const lv = PROJECTS.length + ACTIVITIES.length + CERTS.length + Math.floor(GN / 3);
+const GN = typeof GAMES !== "undefined" ? GAMES.length : 0;   // ความสำเร็จเกม นับ 1 LV ต่อ 5 เกม (ตรงกับ site.js)
+const lv = PROJECTS.length + ACTIVITIES.length + CERTS.length + Math.floor(GN / 5);
 const rk = RANKS.find(r => lv <= r[2]) || RANKS[RANKS.length - 1];
 document.getElementById("lv").textContent = "LV " + lv;
 document.getElementById("rk").textContent = "· " + rk[0].toUpperCase();

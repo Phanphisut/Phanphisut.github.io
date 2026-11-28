@@ -1,6 +1,6 @@
 // Builds assets/log.json: when each career rank and stat tier was first reached.
 // Walks the git history of assets/data.js (oldest first), counts PROJECTS,
-// ACTIVITIES, CERTS and GAMES at every commit (games add 1 LV per 3 games), and records that commit's time the first
+// ACTIVITIES, CERTS and GAMES at every commit (games add 1 LV per 5 games), and records that commit's time the first
 // time a rank or gauge tier is reached. Run from the repo root:
 //   node tools/build-log.js
 // Keep RANKS and STEPS in sync with assets/site.js.
@@ -22,7 +22,7 @@ let bestRank = 0; const bestTier = { projects: 0, activities: 0, certificates: 0
 for (const [sha, t] of commits) {
   let c;
   try { c = count(git("show", `${sha}:${FILE}`)); } catch (e) { console.warn(`skip ${sha.slice(0, 7)}: ${e.message}`); continue; }
-  const lv = c.projects + c.activities + c.certificates + Math.floor(c.games / 3);
+  const lv = c.projects + c.activities + c.certificates + Math.floor(c.games / 5);
   RANKS.forEach(([rank, min], i) => { if (i + 1 > bestRank && lv >= min) { events.push({ t, kind: "rank", rank, step: i + 1, lv }); bestRank = i + 1; } });
   for (const cat of Object.keys(CATS)) {
     const tier = STEPS.filter(s => c[cat] >= s).length;

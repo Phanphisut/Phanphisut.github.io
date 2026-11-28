@@ -166,7 +166,7 @@ const ACTIVITIES = [
 ];
 
 // ===================== ความสำเร็จเกม (Game Achievement) =====================
-// นับใน LV แค่ 1/3 (ทุก 3 เกม = 1 LV) ส่วนเกจในสเตตัสตัวละครใช้เกณฑ์เดียวกับหมวดอื่น
+// นับใน LV ทุก 5 เกม = 1 LV ส่วนเกจในสเตตัสตัวละครใช้เกณฑ์เดียวกับหมวดอื่น
 // รายชื่อถ้วยรางวัลของแต่ละเกมอยู่ใน assets/game-ach.json (ดึงจากหน้า achievements ของ Steam)
 // เกมบน Steam ที่ปลดล็อก achievement ครบ 100%  app = Steam App ID (รูปอยู่ที่ images/games/<app>.jpg)
 // d / t = วันเวลาที่ได้ achievement สุดท้ายครบ 100% (เวลาไทย)  ach = จำนวน achievement  hrs = ชั่วโมงที่เล่นทั้งหมด (จากหน้าเกมของ Steam)
@@ -253,13 +253,13 @@ const I18N = {
   "role": ["พันธุ์พิสุทธิ์ ภูเม็ด · R&D Software / Hardware Engineer · โดรน AI และ IoT", "Phanphisut Phumed · R&D Software / Hardware Engineer · Drones, AI & IoT"],
   "bio": ["สวัสดีครับ ผมพันธุ์พิสุทธิ์ ทำงานด้านโดรน Computer Vision และ IoT ตอนนี้เป็น R&D Engineer ที่ SoT (STEAM of Things) ดูผลงาน กิจกรรม และใบประกาศได้จากเมนูด้านบนหรือแถบด้านล่าง และติดต่อผมได้ทุกช่องทางเลยครับ",
           "Hi! I'm Phanphisut. I work on drones, computer vision and IoT, currently as an R&D Engineer at SoT (STEAM of Things). Use the menu above or the hotbar below to see my projects, activities and certificates, and reach me through any channel."],
-  "xp.note": ["ผลงาน + กิจกรรม + ใบประกาศ + ⅓ ความสำเร็จเกม", "projects + activities + certificates + ⅓ game achievements"],
+  "xp.note": ["ผลงาน + กิจกรรม + ใบประกาศ + ความสำเร็จเกม ÷ 5", "projects + activities + certificates + game achievements ÷ 5"],
   "stats.title": ["สเตตัสตัวละคร", "Character stats"],
   "stats.class": ["อาชีพ: R&D Engineer · สายโดรน AI และ IoT", "Class: R&D Engineer · Drones, AI & IoT"],
   "stats.step": ["ขั้น", "Tier"],
   "stats.next": ["อีก {n} ชิ้น ถึงขั้นถัดไป ({t})", "{n} more to next tier ({t})"],
   "stats.max": ["เต็มทุกขั้นแล้ว!", "All tiers maxed!"],
-  "stats.third": ["นับเป็น +{n} LV (ทุก 3 เกม = 1 LV)", "Counts as +{n} LV (every 3 games = 1 LV)"],
+  "stats.third": ["นับเป็น +{n} LV (ทุก 5 เกม = 1 LV)", "Counts as +{n} LV (every 5 games = 1 LV)"],
   "rank.step": ["ตำแหน่ง", "Rank"],
   "rank.next": ["อีก {n} LV เลื่อนเป็น {r}", "{n} more LV to {r}"],
   "rank.max": ["ถึงตำแหน่งสูงสุดแล้ว!", "Top rank reached!"],
@@ -348,7 +348,7 @@ const QUIPS = [
   ["YOLO ตรวจเจอคุณแล้ว! 👀", "YOLO detected you! 👀"],
   ["อย่าลืมจูน PID นะ", "Don't forget to tune the PID"],
   ["แบตโดรนเหลือ 12%...", "Drone battery at 12%..."],
-  ["กำลังเก็บ LV ไป Manager!", "Grinding LV toward Manager!"],
+  ["กำลังเก็บ LV ไป Senior!", "Grinding LV toward Senior!"],
   ["ลองกดที่โดรนดูสิ", "Try clicking the drone"],
   ["ESP32 ตัวนี้ร้อนมาก", "This ESP32 is running hot"],
   ["git push เรียบร้อย ✓", "git push done ✓"],
