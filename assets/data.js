@@ -348,7 +348,7 @@ const QUIPS = [
   ["YOLO ตรวจเจอคุณแล้ว! 👀", "YOLO detected you! 👀"],
   ["อย่าลืมจูน PID นะ", "Don't forget to tune the PID"],
   ["แบตโดรนเหลือ 12%...", "Drone battery at 12%..."],
-  ["กำลังเก็บ LV ไป Senior!", "Grinding LV toward Senior!"],
+  ["กำลังเก็บ LV ไป Manager!", "Grinding LV toward Manager!"],
   ["ลองกดที่โดรนดูสิ", "Try clicking the drone"],
   ["ESP32 ตัวนี้ร้อนมาก", "This ESP32 is running hot"],
   ["git push เรียบร้อย ✓", "git push done ✓"],
