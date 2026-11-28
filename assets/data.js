@@ -165,23 +165,36 @@ const ACTIVITIES = [
            "5-month co-op: hardware and software support for 24 branches nationwide, IT content, and online ad setup."] },
 ];
 
-// ===================== ความสำเร็จในเกม (Game Achievement) =====================
+// ===================== ความสำเร็จเกม (Game Achievement) =====================
+// นับใน LV แค่ 1/3 (ทุก 3 เกม = 1 LV) ส่วนเกจในสเตตัสตัวละครใช้เกณฑ์เดียวกับหมวดอื่น
+// รายชื่อถ้วยรางวัลของแต่ละเกมอยู่ใน assets/game-ach.json (ดึงจากหน้า achievements ของ Steam)
 // เกมบน Steam ที่ปลดล็อก achievement ครบ 100%  app = Steam App ID (รูปอยู่ที่ images/games/<app>.jpg)
-// d / t = วันเวลาที่ได้ achievement สุดท้ายครบ 100% (เวลาไทย)  ach = จำนวน achievement  hrs = ชั่วโมงที่เล่นทั้งหมด
+// d / t = วันเวลาที่ได้ achievement สุดท้ายครบ 100% (เวลาไทย)  ach = จำนวน achievement  hrs = ชั่วโมงที่เล่นทั้งหมด (จากหน้าเกมของ Steam)
 const STEAM_PROFILE = "https://steamcommunity.com/profiles/76561199500323364";
 const GAMES = [
-  { app: 1544020, name: "The Callisto Protocol", d: "2026-07-10", t: "00:07", ach: 46, hrs: null },
-  { app: 262060, name: "Darkest Dungeon", d: "2026-05-30", t: "01:34", ach: 120, hrs: null },
-  { app: 413150, name: "Stardew Valley", d: "2026-05-21", t: "01:34", ach: 49, hrs: null },
-  { app: 848450, name: "Subnautica: Below Zero", d: "2026-05-17", t: "05:46", ach: 13, hrs: null },
-  { app: 264710, name: "Subnautica", d: "2026-05-16", t: "06:56", ach: 17, hrs: null },
-  { app: 3590, name: "Plants vs. Zombies GOTY Edition", d: "2026-04-24", t: "21:13", ach: 21, hrs: null },
-  { app: 1367550, name: "Kingdom Rush Vengeance", d: "2026-04-08", t: "20:26", ach: 90, hrs: null },
-  { app: 274520, name: "Darkwood", d: "2026-03-23", t: "19:44", ach: 15, hrs: null },
-  { app: 815370, name: "Green Hell", d: "2026-03-03", t: "14:32", ach: 68, hrs: null },
-  { app: 251570, name: "7 Days to Die", d: "2026-02-25", t: "15:08", ach: 43, hrs: null },
-  { app: 105600, name: "Terraria", d: "2026-02-10", t: "07:26", ach: 137, hrs: null },
-  { app: 1693980, name: "Dead Space", d: "2026-01-21", t: "01:11", ach: 47, hrs: null },
+  { app: 1035510, name: "Ultimate Zombie Defense", d: "2026-09-01", t: "19:21", ach: 12, hrs: 3.6 },
+  { app: 1544020, name: "The Callisto Protocol", d: "2026-07-10", t: "00:07", ach: 46, hrs: 19.8 },
+  { app: 698670, name: "Scorn", d: "2026-06-14", t: "19:48", ach: 12, hrs: 4.8 },
+  { app: 250600, name: "The Plan", d: "2026-05-30", t: "08:39", ach: 1, hrs: 0.2 },
+  { app: 262060, name: "Darkest Dungeon", d: "2026-05-30", t: "01:34", ach: 120, hrs: 170.7 },
+  { app: 242760, name: "The Forest", d: "2026-05-23", t: "03:05", ach: 45, hrs: 16.1 },
+  { app: 3177920, name: "Pumpkin Panic", d: "2026-05-21", t: "03:36", ach: 13, hrs: 7.9 },
+  { app: 413150, name: "Stardew Valley", d: "2026-05-21", t: "01:34", ach: 49, hrs: 69.4 },
+  { app: 848450, name: "Subnautica: Below Zero", d: "2026-05-17", t: "05:46", ach: 13, hrs: 12.1 },
+  { app: 264710, name: "Subnautica", d: "2026-05-16", t: "06:56", ach: 17, hrs: 19.9 },
+  { app: 3590, name: "Plants vs. Zombies GOTY Edition", d: "2026-04-24", t: "21:13", ach: 21, hrs: 39.8 },
+  { app: 1367550, name: "Kingdom Rush Vengeance", d: "2026-04-08", t: "20:26", ach: 90, hrs: 37.1 },
+  { app: 274520, name: "Darkwood", d: "2026-03-23", t: "19:44", ach: 15, hrs: 20.3 },
+  { app: 816340, name: "Kingdom Rush Origins", d: "2026-03-18", t: "19:13", ach: 83, hrs: 29.8 },
+  { app: 458710, name: "Kingdom Rush Frontiers", d: "2026-03-14", t: "00:18", ach: 87, hrs: 21.1 },
+  { app: 246420, name: "Kingdom Rush", d: "2026-03-12", t: "08:35", ach: 74, hrs: 16 },
+  { app: 815370, name: "Green Hell", d: "2026-03-03", t: "14:32", ach: 68, hrs: 58.6 },
+  { app: 251570, name: "7 Days to Die", d: "2026-02-25", t: "15:08", ach: 43, hrs: 220.5 },
+  { app: 3274300, name: "Awaria", d: "2026-02-24", t: "23:23", ach: 8, hrs: 8.4 },
+  { app: 1289310, name: "Helltaker", d: "2026-02-13", t: "04:03", ach: 10, hrs: 6.1 },
+  { app: 105600, name: "Terraria", d: "2026-02-10", t: "07:26", ach: 137, hrs: 286.3 },
+  { app: 1693980, name: "Dead Space", d: "2026-01-21", t: "01:11", ach: 47, hrs: 35.5 },
+  { app: 1304930, name: "The Outlast Trials", d: "2026-01-10", t: "21:11", ach: 27, hrs: 184.7 },
 ];
 
 const PORTFOLIO_PAGES = ["projects/14", "projects/15", "projects/portfolio", "projects/warrantyth", "projects/portfolio-website", "projects/microbit", "activities/11", "activities/10", "activities/9", "activities/8", "activities/7", "activities/6"];
@@ -240,12 +253,13 @@ const I18N = {
   "role": ["พันธุ์พิสุทธิ์ ภูเม็ด · R&D Software / Hardware Engineer · โดรน AI และ IoT", "Phanphisut Phumed · R&D Software / Hardware Engineer · Drones, AI & IoT"],
   "bio": ["สวัสดีครับ ผมพันธุ์พิสุทธิ์ ทำงานด้านโดรน Computer Vision และ IoT ตอนนี้เป็น R&D Engineer ที่ SoT (STEAM of Things) ดูผลงาน กิจกรรม และใบประกาศได้จากเมนูด้านบนหรือแถบด้านล่าง และติดต่อผมได้ทุกช่องทางเลยครับ",
           "Hi! I'm Phanphisut. I work on drones, computer vision and IoT, currently as an R&D Engineer at SoT (STEAM of Things). Use the menu above or the hotbar below to see my projects, activities and certificates, and reach me through any channel."],
-  "xp.note": ["ผลงาน + กิจกรรม + ใบประกาศ", "projects + activities + certificates"],
+  "xp.note": ["ผลงาน + กิจกรรม + ใบประกาศ + ⅓ ความสำเร็จเกม", "projects + activities + certificates + ⅓ game achievements"],
   "stats.title": ["สเตตัสตัวละคร", "Character stats"],
   "stats.class": ["อาชีพ: R&D Engineer · สายโดรน AI และ IoT", "Class: R&D Engineer · Drones, AI & IoT"],
   "stats.step": ["ขั้น", "Tier"],
   "stats.next": ["อีก {n} ชิ้น ถึงขั้นถัดไป ({t})", "{n} more to next tier ({t})"],
   "stats.max": ["เต็มทุกขั้นแล้ว!", "All tiers maxed!"],
+  "stats.third": ["นับเป็น +{n} LV (ทุก 3 เกม = 1 LV)", "Counts as +{n} LV (every 3 games = 1 LV)"],
   "rank.step": ["ตำแหน่ง", "Rank"],
   "rank.next": ["อีก {n} LV เลื่อนเป็น {r}", "{n} more LV to {r}"],
   "rank.max": ["ถึงตำแหน่งสูงสุดแล้ว!", "Top rank reached!"],
@@ -283,11 +297,13 @@ const I18N = {
   "repos.live": ["ดึงจาก GitHub แบบสด", "Live from GitHub"],
   "repos.offline": ["ใช้ข้อมูลที่บันทึกไว้ (เชื่อมต่อ GitHub ไม่ได้)", "Showing saved data (GitHub unavailable)"],
   "repos.nodesc": ["ยังไม่มีคำอธิบาย", "No description yet"],
-  "activities.sub": ["บันทึกเควสต์: งาน อบรม การสอน กิจกรรม และความสำเร็จในเกม", "Quest log: work, training, teaching, events and game achievements"],
+  "activities.sub": ["บันทึกเควสต์: งาน อบรม การสอน กิจกรรม และความสำเร็จเกม", "Quest log: work, training, teaching, events and game achievements"],
   "activities.log": ["ไทม์ไลน์", "Timeline"],
   "activities.pages": ["หน้าพอร์ตฉบับเต็ม", "Full portfolio pages"],
-  "f.all": ["ทั้งหมด", "All"], "f.work": ["ทำงาน", "Work"], "f.teach": ["สอน / สตาฟ", "Teaching / Staff"], "f.train": ["อบรม", "Training"], "f.event": ["กิจกรรม", "Events"], "f.game": ["ความสำเร็จในเกม", "Game Achievement"],
-  "game.perfect": ["ปลดล็อกครบ 100%", "100% complete"], "game.ach": ["{n} achievements", "{n} achievements"], "game.hrs": ["เล่นทั้งหมด {n} ชม.", "{n} hrs played"],
+  "f.all": ["ทั้งหมด", "All"], "f.work": ["ทำงาน", "Work"], "f.teach": ["สอน / สตาฟ", "Teaching / Staff"], "f.train": ["อบรม", "Training"], "f.event": ["กิจกรรม", "Events"], "f.game": ["ความสำเร็จเกม", "Game Achievement"],
+  "game.perfect": ["ปลดล็อกครบ 100%", "100% complete"], "game.ach": ["{n} achievements", "{n} achievements"], "game.ach1": ["{n} achievement", "{n} achievement"], "game.hrs": ["เล่นทั้งหมด {n} ชม.", "{n} hrs played"], "game.min": ["เล่นทั้งหมด {n} นาที", "{n} min played"],
+  "game.trophies": ["ดูถ้วยรางวัลทั้งหมด ({n})", "Show all trophies ({n})"], "game.locked": ["ยังไม่ปลดล็อก", "Locked"],
+  "game.loading": ["กำลังโหลดถ้วยรางวัล...", "Loading trophies..."], "game.loadfail": ["โหลดถ้วยรางวัลไม่สำเร็จ", "Could not load trophies"],
   "certs.sub": ["ใบรับรองจากหลักสูตรและการอบรม", "Certificates from courses and training"],
   "certs.unlocked": ["ปลดล็อกความสำเร็จ!", "Achievement unlocked!"],
   "scores.title": ["Test score", "Test score"], "scores.kicker": ["ผลสอบ", "Test result"],

@@ -547,16 +547,42 @@
     teach: ["##############", "#dddddddddddd#", "#dwwwwwddddddd#", "#dddddddwwwwd#", "#dwwwwwwwdddd#", "#dddddddddddd#", "##############", "...#......#...", "..##......##.."],
     train: ["..##########..", ".#d#########..", ".#d##ddddd##..", ".#d#########..", ".#d##ddd####..", ".#d#########..", ".#d#########..", ".#dwwwwwwwwww.", "..dddddddddd.."],
     event: ["......##......", ".....####.....", ".....####.....", "##############", ".############.", "..##########..", "...########...", "..##########..", ".####....####.", "###........###"],
-    game: ["...########...", "..##########..", ".###d####w###.", ".#ddd##w#w##.", ".###d####w###.", ".############.", ".####....####.", ".###......###.", "..#........#.."],
+    // จอยเกม: ปุ่มกากบาทซ้าย ปุ่มกดขวา
+    game: ["..##########..", ".############.", "##d#######w###", "#ddd#####w#w##", "##d#######w###", "##############", "####......####", "###........###", ".#..........#."],
   };
   const ACT_COLORS = { work: "#3b6bd3", train: "#3c8527", teach: "#c26a12", event: "#8e44ad", game: "#d63a5c" };
   const actIcon = k => {
     const rows = ACT_ICONS[k] || [], w = Math.max(...rows.map(r => r.length)), fill = { "#": ACT_COLORS[k], d: "#10141c", w: "#fff" };
     let rects = "";
     rows.forEach((r, y) => [...r].forEach((c, x) => { if (fill[c]) rects += `<rect x="${x}" y="${y}" width="1" height="1" fill="${fill[c]}"/>`; }));
-    return `<span class="act-ico" title="${esc(T("f." + k))}"><svg viewBox="-1 -1 ${w + 2} ${rows.length + 2}" shape-rendering="crispEdges" aria-hidden="true">${rects}</svg></span>`;
+    return `<span class="act-ico ${k}" style="--c:${ACT_COLORS[k]}" title="${esc(T("f." + k))}"><svg viewBox="-1 -1 ${w + 2} ${rows.length + 2}" shape-rendering="crispEdges" aria-hidden="true">${rects}</svg></span>`;
   };
   const GAME_LIST = typeof GAMES !== "undefined" ? GAMES : [];
+
+  // รายการถ้วยรางวัลของแต่ละเกม (assets/game-ach.json) โหลดตอนเปิด dropdown ครั้งแรก
+  let gameAch = null;
+  const achIcon = (app, h) => `https://shared.fastly.steamstatic.com/community_assets/images/apps/${app}/${h}.jpg`;
+  function fillTrophies(box) {
+    const app = box.dataset.app, ol = box.querySelector("ol"); if (ol.dataset.done) return;
+    if (!gameAch) {
+      ol.innerHTML = `<li class="tr-msg">${esc(T("game.loading"))}</li>`;
+      fetch("assets/game-ach.json?v=" + "202611290030").then(r => r.json()).then(j => { gameAch = j; fillTrophies(box); })
+        .catch(() => { ol.innerHTML = `<li class="tr-msg">${esc(T("game.loadfail"))}</li>`; });
+      return;
+    }
+    const list = gameAch[app] || [];
+    ol.dataset.done = "1";
+    ol.innerHTML = list.map(a => `<li class="${a.t ? "" : "locked"}">
+        <img src="${esc(achIcon(app, a.i))}" width="48" height="48" alt="" loading="lazy" decoding="async">
+        <span class="tr-txt"><b>${esc(a.n)}</b>${a.d ? `<small>${esc(a.d)}</small>` : ""}</span>
+        <span class="tr-when">${a.t ? esc(fmtTs(a.t)) : esc(T("game.locked"))}</span>
+      </li>`).join("") || `<li class="tr-msg">-</li>`;
+  }
+  const fmtTs = s => {
+    const p = {}; new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Bangkok", year: "numeric", month: "numeric", day: "numeric" }).formatToParts(new Date(s * 1000)).forEach(x => p[x.type] = x.value);
+    return `${+p.day} ${mon(+p.month)} ${p.year}`;
+  };
+  document.addEventListener("toggle", e => { const d = e.target; if (d.classList && d.classList.contains("trophies") && d.open) fillTrophies(d); }, true);
   // รวมกิจกรรมกับเกมตามวันที่ (คงลำดับเดิมของ ACTIVITIES ไว้)
   function timelineItems(f) {
     const acts = f === "game" ? [] : ACTIVITIES.filter(a => f === "all" || a.type === f);
@@ -567,7 +593,8 @@
     return out.concat(games.slice(gi));
   }
 
-  let actFilter = "all";
+  // activities.html#game เปิดหมวดนั้นทันที (ลิงก์จากสเตตัสตัวละคร)
+  let actFilter = ["work", "teach", "train", "event", "game"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "all";
   function renderActivities() {
     document.querySelectorAll("#filters [data-f]").forEach(b => b.setAttribute("aria-pressed", b.dataset.f === actFilter));
     const list = timelineItems(actFilter);
@@ -578,8 +605,8 @@
       const ym = ymOf(a.d);
       if (ym !== last) { html += `<div class="month">${fmtYm(ym)}</div>`; last = ym; }
       if (a.type === "game") {
-        const stats = [T("game.perfect"), T("game.ach").replace("{n}", a.ach)];
-        if (a.hrs != null) stats.push(T("game.hrs").replace("{n}", a.hrs.toLocaleString()));
+        const stats = [T("game.perfect"), T(a.ach === 1 ? "game.ach1" : "game.ach").replace("{n}", a.ach)];
+        if (a.hrs != null) stats.push(a.hrs < 1 ? T("game.min").replace("{n}", Math.round(a.hrs * 60)) : T("game.hrs").replace("{n}", a.hrs.toLocaleString()));
         html += `<article class="act panel game">
         ${actIcon("game")}
         ${shotBtn(gImg(a), a.name, "act", i)}
@@ -587,6 +614,7 @@
           <div class="act-top"><span class="when">${esc(fmtD(a.d))}${a.t ? ` · ${esc(a.t)}` : ""}</span><span class="type game">${esc(T("f.game"))}</span></div>
           <h3>${esc(a.name)}</h3>
           <div class="game-stats">${stats.map(s => `<span>${esc(s)}</span>`).join("")}</div>
+          <details class="trophies" data-app="${a.app}"><summary>${esc(T("game.trophies").replace("{n}", a.ach))}</summary><ol></ol></details>
           <div class="actions"><a class="btn" href="${esc(STEAM_PROFILE)}/stats/${a.app}/achievements/" target="_blank" rel="noopener">Steam ↗</a></div>
         </div>
       </article>`;
@@ -628,7 +656,7 @@
   }
 
   function renderHome() {
-    const total = PROJECTS.length + ACTIVITIES.length + CERTS.length;
+    const total = lvTotal();
     const rk = RANKS.find(r => total <= r.max) || RANKS[RANKS.length - 1];
     document.getElementById("xp-level").textContent = `LV ${total} · ${rk.name}`;
     requestAnimationFrame(() => document.getElementById("xp-fill").style.width = Math.max(4, Math.min(100, (total - rk.min + 1) / (rk.max - rk.min + 1) * 100)) + "%");
@@ -639,7 +667,10 @@
     renderStats();
   }
 
-  /* career rank from total LV (projects + activities + certificates) */
+  /* career rank from total LV: projects + activities + certificates + 1/3 of game achievements (rounded down) */
+  const GAME_N = typeof GAMES !== "undefined" ? GAMES.length : 0;
+  const GAME_LV = Math.floor(GAME_N / 3);
+  function lvTotal() { return PROJECTS.length + ACTIVITIES.length + CERTS.length + GAME_LV; }
   const RANKS = [
     { name: "Junior", min: 1, max: 25, color: "#9aa1b0" },
     { name: "Mid Junior", min: 26, max: 50, color: "#7ed83c" },
@@ -649,7 +680,7 @@
   ];
   function renderRank() {
     const el = document.getElementById("rank"); if (!el) return;
-    const lv = PROJECTS.length + ACTIVITIES.length + CERTS.length;
+    const lv = lvTotal();
     let i = RANKS.findIndex(r => lv <= r.max); if (i < 0) i = RANKS.length - 1;
     const r = RANKS[i], next = RANKS[i + 1];
     const pct = Math.max(4, Math.min(100, ((lv - r.min + 1) / (r.max - r.min + 1)) * 100));
@@ -672,6 +703,7 @@
       { id: "projects", key: "nav.projects", sprite: "chest", n: PROJECTS.length, href: "projects.html" },
       { id: "activities", key: "nav.activities", sprite: "map", n: ACTIVITIES.length, href: "activities.html" },
       { id: "certificates", key: "nav.certs", sprite: "medal", n: CERTS.length, href: "certificates.html" },
+      { id: "games", key: "f.game", sprite: "pad", n: GAME_N, href: "activities.html#game", lv: GAME_LV },
     ].sort((a, b) => b.n - a.n);
     el.innerHTML = rows.map(r => {
       const lvl = STEPS.filter(s => r.n >= s).length;
@@ -682,6 +714,7 @@
         <span class="slot"><img class="pix" src="${sprite(r.sprite)}" width="32" height="32" alt=""></span>
         <span class="stat-main">
           <span class="stat-top"><strong>${esc(T(r.key))}</strong><span class="stat-n">${r.n}</span><span class="stat-lv">${T("stats.step")} ${lvl}/10</span></span>
+          ${r.lv != null ? `<span class="stat-third">${esc(T("stats.third").replace("{n}", r.lv))}</span>` : ""}
           <span class="gauge" role="meter" aria-valuemin="0" aria-valuemax="10" aria-valuenow="${lvl}" aria-label="${esc(T(r.key))} ${lvl}/10">${segs}</span>
           <span class="stat-hint">${esc(hint)}</span>
         </span>
@@ -691,7 +724,7 @@
 
   /* level-up log: assets/log.json is rebuilt from git history by tools/build-log.js */
   let xpLog = null;
-  const CAT_KEY = { projects: "nav.projects", activities: "nav.activities", certificates: "nav.certs" };
+  const CAT_KEY = { projects: "nav.projects", activities: "nav.activities", certificates: "nav.certs", games: "f.game" };
   function fmtStamp(iso) {
     const p = {}; new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Bangkok", year: "numeric", month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit", hourCycle: "h23" })
       .formatToParts(new Date(iso)).forEach(x => p[x.type] = x.value);
@@ -739,7 +772,7 @@
   window.SITE = { T, L, esc, sprite, oreBlock, fmtD, groups, lang: () => lang, sfx: n => sfx(n), page, isHome, go: h => go(h), redrawSky: () => drawSky(),
     setLang: l => { lang = l === "en" ? "en" : "th"; try { localStorage.setItem("lang", lang); } catch (e) {} applyLang(); },
     cycleSound: () => document.getElementById("snd").click(), soundMode: () => soundMode,
-    rank: () => { const lv = PROJECTS.length + ACTIVITIES.length + CERTS.length; return { lv, r: RANKS.find(r => lv <= r.max) || RANKS[RANKS.length - 1] }; } };
+    rank: () => { const lv = lvTotal(); return { lv, r: RANKS.find(r => lv <= r.max) || RANKS[RANKS.length - 1] }; } };
   wipeIn();
 
   /* ---------- boot ---------- */
