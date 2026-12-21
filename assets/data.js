@@ -105,7 +105,7 @@ const ACTIVITIES = [
     desc: ["วิทยากร STEM workshop ตามโรงเรียน สอนใช้ Arduino และ micro:bit จำลองวงจรออนไลน์ เขียนโปรแกรมเซนเซอร์แบบบล็อก และทำโปรเจกต์วัดความชื้นดิน ความชื้นอากาศ และอุณหภูมิ",
            "STEM workshop instructor at schools: Arduino and micro:bit, online circuit simulation, block-based sensor coding, and soil-moisture, humidity and temperature projects."] },
   // อบรม BOI ทั้งหมด 22 รุ่น: เพิ่มรุ่นใหม่ด้วย type: "boi" และ batch: เลขรุ่น (วันที่เอาตามชื่อโฟลเดอร์ใน Drive)
-  { d: "2026-09-04/06", type: "boi", batch: 1, img: "a-boi-1", page: "activities/boi-1", title: ["อบรม BOI รุ่นที่ 1", "BOI Training · Batch 1"],
+  { d: "2026-09-04/6", type: "boi", batch: 1, img: "a-boi-1", page: "activities/boi-1", title: ["อบรม BOI รุ่นที่ 1", "BOI Training · Batch 1"],
     drive: "https://drive.google.com/drive/folders/1uMjjKL5Bo-Xjqebzfwt9zWh9fKmnMWU7?usp=sharing",
     desc: ["ทีมงานอบรมหลักสูตรปัญญาประดิษฐ์ (AI) บนอุปกรณ์โดรนและไอโอทีขั้นสูง โครงการ BOI รุ่นที่ 1 จากทั้งหมด 22 รุ่น 3 วัน ผู้เรียนได้ลงมือเขียนโปรแกรม AI ควบคุมโดรนและอุปกรณ์ IoT ดูภาพทั้งหมดได้ใน Google Drive",
            "Training team for the BOI advanced course on AI for drones and IoT, batch 1 of 22: three days of hands-on AI programming for drones and IoT devices. All photos are on Google Drive."] },
