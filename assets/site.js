@@ -564,10 +564,12 @@
     event: ["......##......", ".....####.....", ".....####.....", "##############", ".############.", "..##########..", "...########...", "..##########..", ".####....####.", "###........###"],
     // เครื่องบิน: แลกเปลี่ยนต่างประเทศ
     exchange: ["......##......", "......##......", ".....####.....", "##############", "##############", "......##......", "......##......", "....######....", "....######...."],
+    // หมวกรับปริญญา: อบรม BOI
+    boi: ["......##......", "....######....", "..##########..", "##############", "..##########..", "...########.#.", "...########.#.", "....######..#.", "...........###"],
     // จอยเกม: ปุ่มกากบาทซ้าย ปุ่มกดขวา
     game: ["..##########..", ".############.", "##d#######w###", "#ddd#####w#w##", "##d#######w###", "##############", "####......####", "###........###", ".#..........#."],
   };
-  const ACT_COLORS = { work: "#3b6bd3", train: "#3c8527", teach: "#c26a12", event: "#8e44ad", exchange: "#17908f", game: "#d63a5c" };
+  const ACT_COLORS = { work: "#3b6bd3", train: "#3c8527", teach: "#c26a12", event: "#8e44ad", exchange: "#17908f", boi: "#b8860b", game: "#d63a5c" };
   const actIcon = k => {
     const rows = ACT_ICONS[k] || [], w = Math.max(...rows.map(r => r.length)), fill = { "#": ACT_COLORS[k], d: "#10141c", w: "#fff" };
     let rects = "";
@@ -611,7 +613,7 @@
   }
 
   // activities.html#game เปิดหมวดนั้นทันที (ลิงก์จากสเตตัสตัวละคร)
-  let actFilter = ["work", "teach", "train", "event", "exchange", "game"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "all";
+  let actFilter = ["work", "teach", "train", "event", "exchange", "boi", "game"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "all";
   function renderActivities() {
     document.querySelectorAll("#filters [data-f]").forEach(b => b.setAttribute("aria-pressed", b.dataset.f === actFilter));
     const list = timelineItems(actFilter);

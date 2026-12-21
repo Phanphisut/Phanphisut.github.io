@@ -134,8 +134,8 @@
   if (!S || !box || !bar) return;
   const text = document.getElementById("lg-text"), name = document.getElementById("lg-name");
   const INFO = {
-    all: ["ทั้งหมด {n} รายการค่ะ! กดปุ่มหมวดด้านล่างเพื่อเลือกดูได้เลย: ทำงาน, สอน / สตาฟ, อบรม, กิจกรรม, แลกเปลี่ยน และความสำเร็จเกม",
-      "All {n} entries! Tap a category below to narrow it down: Work, Teaching / Staff, Training, Events, Exchange and Game Achievement."],
+    all: ["ทั้งหมด {n} รายการค่ะ! กดปุ่มหมวดด้านล่างเพื่อเลือกดูได้เลย: ทำงาน, สอน / สตาฟ, อบรม, กิจกรรม, แลกเปลี่ยน, อบรม BOI และความสำเร็จเกม",
+      "All {n} entries! Tap a category below to narrow it down: Work, Teaching / Staff, Training, Events, Exchange, BOI Training and Game Achievement."],
     work: ["ทำงาน ({n} รายการ): งานประจำ ตอนนี้เป็น R&D Software / Hardware Engineer ที่ SoT และเคยเป็น IT Support ที่ Baan Klong Cake ค่ะ",
       "Work ({n}): jobs, currently R&D Software / Hardware Engineer at SoT, and before that IT Support at Baan Klong Cake."],
     teach: ["สอน / สตาฟ ({n} รายการ): เป็นวิทยากรและสตาฟ สอนโดรน Hula, STEM workshop และงาน Air School ค่ะ",
@@ -146,6 +146,8 @@
       "Events ({n}): events like hosting Chiba University students, AI Solutions and the Youth Innovation Project."],
     exchange: ["แลกเปลี่ยน ({n} รายการ): สมัครเข้าแข่งขันชิงทุนโครงการแลกเปลี่ยนที่มหาวิทยาลัยชิบะ ประเทศญี่ปุ่นค่ะ",
       "Exchange ({n}): applying and competing for an exchange program scholarship at Chiba University, Japan."],
+    boi: ["อบรม BOI ({n} จาก 22 รุ่น): หลักสูตร AI บนโดรนและ IoT ขั้นสูง ลงไว้ทีละรุ่น เริ่มจากรุ่นที่ 1 ค่ะ",
+      "BOI Training ({n} of 22 batches): the advanced AI for drones and IoT course, added batch by batch starting from batch 1."],
     game: ["ความสำเร็จเกม ({n} เกม): เกมบน Steam ที่เก็บถ้วยรางวัลครบ 100% แล้ว มีวันเวลาที่ปลดล็อกครบ ชั่วโมงที่เล่น และกดดูถ้วยรางวัลทุกอันได้ค่ะ",
       "Game Achievement ({n} games): Steam games with every achievement unlocked, showing when 100% was reached and hours played. Open the trophy list to see every achievement."],
   };
