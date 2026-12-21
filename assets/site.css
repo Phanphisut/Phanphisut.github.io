@@ -273,7 +273,9 @@ section { padding-block: 32px 12px; scroll-margin-top: 64px; }
 .cert .shot img { object-fit: contain; }
 .cert-body { padding: 10px 14px 14px; display: flex; flex-direction: column; gap: 4px; }
 /* ไฮไลต์หน้าแรก: การ์ดหมวดละ 1 อัน (--c = สีหมวด) */
-.highlights { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 18px; }
+.highlights { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 900px) { .highlights { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .highlights { grid-template-columns: minmax(0, 1fr); } }
 .hl { position: relative; display: flex; flex-direction: column; min-width: 0; border-top: 4px solid var(--c); }
 .hl-kick { position: absolute; top: 8px; left: 8px; z-index: 2; padding: 3px 8px; font: 700 10px/1.3 var(--f-pixel); color: #fff; background: var(--c); border: 2px solid #000; text-transform: uppercase; letter-spacing: .05em; }
 .hl-shot .shot { width: 100%; aspect-ratio: 16 / 10; }
