@@ -84,10 +84,6 @@ const PROJECTS = [
 
 // type: work = ทำงาน, teach = สอน/สตาฟ, train = อบรม, event = กิจกรรม, exchange = แลกเปลี่ยน  (เรียงจากใหม่ไปเก่า)
 const ACTIVITIES = [
-  { d: "2026-11-30", type: "exchange", img: "a-exchange", page: "activities/exchange", title: ["สมัครชิงทุนโครงการแลกเปลี่ยน · Chiba University ประเทศญี่ปุ่น", "Exchange Scholarship Application · Chiba University, Japan"],
-    drive: "https://drive.google.com/drive/folders/1FZDgBJGYctQH-_y4Ge_Nq1kCmeyKBlVy?usp=drive_link",
-    desc: ["สมัครเข้าแข่งขันชิงทุนโครงการแลกเปลี่ยน Asia Student Workshop on Information & Image Sciences ที่มหาวิทยาลัยชิบะ (Chiba University) ประเทศญี่ปุ่น ดูภาพและเอกสารทั้งหมดได้ใน Google Drive",
-           "Applied and competed for a scholarship to the Asia Student Workshop on Information & Image Sciences exchange program at Chiba University, Japan. All photos and documents are on Google Drive."] },
   { d: "2026-11-24", type: "train", img: "a-drone-repair", page: "activities/drone-repair", title: ["ซ่อมชุดฝึกโดรน", "Drone Training Kit Repair"],
     drive: "https://drive.google.com/drive/folders/1i5y-ECvHEdavjCNOIHEOGKIRaP8XwjSk?usp=drive_link",
     desc: ["ซ่อมบำรุงชุดฝึกโดรนที่ใช้สอน ฝึกบัดกรีสายไฟและจุดต่อบนบอร์ดให้แน่นและสะอาด ถอดเปลี่ยนและต่อสายมอเตอร์ให้หมุนถูกทิศทาง ตรวจหาจุดเสียบนบอร์ดควบคุม แก้จุดบัดกรีหลุดหรือลัดวงจร แล้วทดสอบมอเตอร์และระบบไฟจนโดรนกลับมาบินได้ ดูภาพทั้งหมดได้ใน Google Drive",
@@ -100,6 +96,10 @@ const ACTIVITIES = [
     drive: "https://drive.google.com/drive/folders/1WKY8G_512KxJckHUJvdD7mB_NMxKQ0g_?usp=sharing",
     desc: ["กิจกรรมโดรนภาคสนาม 2 วัน ร่วมเตรียมอุปกรณ์และบินโดรนกับทีม ดูภาพบรรยากาศทั้งหมดได้ใน Google Drive",
            "Two-day outdoor drone event: preparing equipment and flying drones with the team. All photos are on Google Drive."] },
+  { d: "2026-10-28", type: "exchange", img: "a-exchange", page: "activities/exchange", title: ["สมัครชิงทุนโครงการแลกเปลี่ยน · Chiba University ประเทศญี่ปุ่น", "Exchange Scholarship Application · Chiba University, Japan"],
+    drive: "https://drive.google.com/drive/folders/1FZDgBJGYctQH-_y4Ge_Nq1kCmeyKBlVy?usp=drive_link",
+    desc: ["สมัครเข้าแข่งขันชิงทุนโครงการแลกเปลี่ยน Asia Student Workshop on Information & Image Sciences ที่มหาวิทยาลัยชิบะ (Chiba University) ประเทศญี่ปุ่น ดูภาพและเอกสารทั้งหมดได้ใน Google Drive",
+           "Applied and competed for a scholarship to the Asia Student Workshop on Information & Image Sciences exchange program at Chiba University, Japan. All photos and documents are on Google Drive."] },
   { d: "2026-10-07/9", type: "boi", batch: 6, img: "a-boi-6", page: "activities/boi-6", title: ["อบรม BOI รุ่นที่ 6", "BOI Training · Batch 6"],
     drive: "https://drive.google.com/drive/folders/1Jn8DWwsDZMyaKoQPiKmKPkt9rRhfD4cP?usp=sharing",
     desc: ["ทีมงานอบรมหลักสูตรปัญญาประดิษฐ์ (AI) บนอุปกรณ์โดรนและไอโอทีขั้นสูง โครงการ BOI รุ่นที่ 6 จากทั้งหมด 22 รุ่น 3 วัน ผู้เรียนได้ลงมือเขียนโปรแกรม AI ควบคุมโดรนและอุปกรณ์ IoT ดูภาพทั้งหมดได้ใน Google Drive",
