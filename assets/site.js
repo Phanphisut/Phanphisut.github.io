@@ -159,7 +159,22 @@
         <img class="pix hero-char" data-sprite="hero" alt="">
         <canvas class="terrain pix" id="terrain"></canvas>
       </div>`;
-    document.getElementById("main").insertAdjacentHTML("beforeend", `<footer data-i18n="footer"></footer>`);
+    document.getElementById("main").insertAdjacentHTML("beforeend", `<footer><span data-i18n="footer"></span><span class="visits" id="visits" hidden><span data-i18n="visits"></span> <b id="visits-n"></b></span></footer>`);
+    // ตัวนับผู้เข้าชม (Abacus ฟรี ไม่ต้องสมัคร): นับ 1 ครั้งต่อการเปิดเว็บ 1 รอบ (session) เปลี่ยนหน้าไม่นับซ้ำ
+    (() => {
+      const API = "https://abacus.jasoncameron.dev", KEY = "phanphisut-github-io/visits";
+      let counted = false;
+      try { counted = sessionStorage.getItem("visit-counted") === "1"; } catch (e) {}
+      fetch(`${API}/${counted ? "get" : "hit"}/${KEY}`)
+        .then(r => r.ok ? r.json() : Promise.reject(r.status))
+        .then(j => {
+          if (typeof j.value !== "number") return;
+          try { sessionStorage.setItem("visit-counted", "1"); } catch (e) {}
+          document.getElementById("visits-n").textContent = j.value.toLocaleString("en-US");
+          document.getElementById("visits").hidden = false;
+        })
+        .catch(() => {});
+    })();
     document.body.insertAdjacentHTML("beforeend", `
       <div class="hotbar-label" id="hotbar-label" aria-hidden="true"></div>
       <nav class="hotbar" aria-label="Hotbar">

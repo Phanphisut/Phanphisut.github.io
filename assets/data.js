@@ -316,6 +316,7 @@ const I18N = {
   "scores.title": ["Test score", "Test score"], "scores.kicker": ["ผลสอบ", "Test result"],
   "view": ["ดูภาพ", "View"], "close": ["ปิด", "Close"], "page": ["หน้าพอร์ต", "Portfolio page"],
   "now": ["ปัจจุบัน", "Present"],
+  "visits": ["ผู้เข้าชม", "VISITORS"],
   "footer": ["© 2026 PHANPHISUT · สร้างทีละบล็อก", "© 2026 PHANPHISUT · BUILT BLOCK BY BLOCK"],
   "splash": [["บินโดรนด้วย Python!", "ขุดโค้ดทุกวัน!", "ประหยัดพลังงาน!", "YOLO ตรวจจับได้!"], ["Flying drones with Python!", "Mining code daily!", "Now with YOLO!", "Powered by ESP32!"]],
 };

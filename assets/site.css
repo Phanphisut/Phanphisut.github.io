@@ -292,6 +292,9 @@ a.inv:hover { background: #1d3f5e; }
 .inv-hint { margin: 12px 0 0; font-size: 13px; color: var(--ink-soft); }
 
 footer { text-align: center; padding-block: 24px 16px; font: 400 11px/1.6 var(--f-pixel); color: var(--on-deep-soft); }
+footer .visits { display: block; margin-top: 6px; }
+footer .visits[hidden] { display: none; }
+footer .visits b { color: var(--gold, #ffd84a); font-weight: 400; }
 
 /* lightbox */
 dialog.lb { border: 0; padding: 0; background: transparent; max-width: min(96vw, 1100px); max-height: 94vh; color: var(--ink); }
