@@ -16,7 +16,12 @@
     const [y, m, d] = a.split("-").map(Number);
     if (!b) return d ? `${d} ${mon(m)} ${y}` : `${mon(m)} ${y}`;
     if (b === "now") return `${mon(m)} ${y} – ${T("now")}`;
-    if (b.includes("-")) { const [y2, m2] = b.split("-").map(Number); return y2 === y ? `${mon(m)} – ${mon(m2)} ${y}` : `${mon(m)} ${y} – ${mon(m2)} ${y2}`; }
+    if (b.includes("-")) {
+      const [y2, m2, d2] = b.split("-").map(Number);
+      // ข้ามเดือนแบบมีวันที่ เช่น "2026-10-30/2026-11-01" = 30 ต.ค. – 1 พ.ย. 2026
+      if (d && d2) return y2 === y ? `${d} ${mon(m)} – ${d2} ${mon(m2)} ${y}` : `${d} ${mon(m)} ${y} – ${d2} ${mon(m2)} ${y2}`;
+      return y2 === y ? `${mon(m)} – ${mon(m2)} ${y}` : `${mon(m)} ${y} – ${mon(m2)} ${y2}`;
+    }
     return `${d}–${b} ${mon(m)} ${y}`;
   }
   const ymOf = spec => spec.slice(0, 7);
