@@ -93,7 +93,7 @@ const ACTIVITIES = [
     desc: ["กิจกรรมโดรนภาคสนาม 2 วัน ร่วมเตรียมอุปกรณ์และบินโดรนกับทีม ดูภาพบรรยากาศทั้งหมดได้ใน Google Drive",
            "Two-day outdoor drone event: preparing equipment and flying drones with the team. All photos are on Google Drive."] },
   { d: "2026-09-22", type: "teach", img: "a-airschool", page: "activities/10", title: "Staff Air School",
-    drive: ["https://drive.google.com/drive/folders/1QrCyYhBaTloVTDNq3ukzgdrNZ8SprLei?usp=sharing", "https://drive.google.com/drive/folders/1mBP0njHAdo93fi51hruFR16hsgq4xBt-?usp=sharing"],
+    drive: "https://drive.google.com/drive/folders/1QrCyYhBaTloVTDNq3ukzgdrNZ8SprLei?usp=sharing",
     desc: ["วิทยากร STEM workshop ตามโรงเรียน สอนใช้ Arduino และ micro:bit จำลองวงจรออนไลน์ เขียนโปรแกรมเซนเซอร์แบบบล็อก และทำโปรเจกต์วัดความชื้นดิน ความชื้นอากาศ และอุณหภูมิ",
            "STEM workshop instructor at schools: Arduino and micro:bit, online circuit simulation, block-based sensor coding, and soil-moisture, humidity and temperature projects."] },
   { d: "2026-09-02", type: "event", img: "a-chiba", page: "activities/10", title: ["ต้อนรับนักศึกษา Chiba University", "Hosting Chiba University Students"],
