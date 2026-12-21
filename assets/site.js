@@ -627,7 +627,7 @@
           <div class="act-top"><span class="when">${esc(fmtD(a.d))}</span><span class="type ${a.type}">${esc(T("f." + a.type))}</span></div>
           <h3>${esc(L(a.title))}</h3>
           <p>${esc(L(a.desc))}</p>
-          ${a.drive ? `<div class="actions"><a class="btn" href="${esc(a.drive)}" target="_blank" rel="noopener">Google Drive ↗</a></div>` : ""}
+          ${a.drive ? `<div class="actions">${[].concat(a.drive).map((u, k, all) => `<a class="btn" href="${esc(u)}" target="_blank" rel="noopener">Google Drive${all.length > 1 ? " " + (k + 1) : ""} ↗</a>`).join("")}</div>` : ""}
         </div>
       </article>`;
     });
