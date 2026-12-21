@@ -651,21 +651,22 @@
     document.getElementById("pages").innerHTML = PORTFOLIO_PAGES.map((p, i) => shotBtn(IMG(p), `${T("page")} ${i + 1}`, "pages", i)).join("");
   }
 
-  // หมวดหมู่หน้าใบประกาศ: ทั้งหมด / ใบประกาศ / Test score (ผลสอบคือรายการที่มี kind: "score")
+  // หมวดหมู่หน้าใบประกาศ: ทั้งหมด / ใบประกาศ / Test score / แลกเปลี่ยนต่างประเทศ (ตาม kind: "score" / "exchange", ไม่ใส่ = ใบประกาศ)
   let certFilter = "all";
   function renderCerts() {
     document.querySelectorAll("#cert-filters [data-cf]").forEach(b => b.setAttribute("aria-pressed", b.dataset.cf === certFilter));
-    const list = CERTS.filter(c => certFilter === "all" || (c.kind === "score" ? "score" : "cert") === certFilter);
+    const list = CERTS.filter(c => certFilter === "all" || (c.kind || "cert") === certFilter);
     groups.cert = list.map(c => ({ src: `images/certificates/${c.img}.jpg`, cap: L(c.title) }));
     document.getElementById("cert-count").textContent = list.length;
     document.getElementById("certs").innerHTML = list.map((c, i) => `
       <article class="cert panel">
         ${shotBtn(`images/certificates/${c.img}.jpg`, L(c.title), "cert", i)}
         <div class="cert-body">
-          <span class="kicker">${esc(T(c.kind === "score" ? "scores.kicker" : "certs.unlocked"))} · ${esc(fmtD(c.d))}</span>
+          <span class="kicker">${esc(T({ score: "scores.kicker", exchange: "exch.kicker" }[c.kind] || "certs.unlocked"))} · ${esc(fmtD(c.d))}</span>
           <h3>${esc(L(c.title))}</h3>
           ${c.note ? `<p class="cert-note">${esc(L(c.note))}</p>` : ""}
           <p>${esc(L(c.issuer))}</p>
+          ${c.drive ? `<div class="actions"><a class="btn" href="${esc(c.drive)}" target="_blank" rel="noopener">Google Drive ↗</a></div>` : ""}
         </div>
       </article>`).join("");
   }

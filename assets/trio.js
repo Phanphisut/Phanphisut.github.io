@@ -134,15 +134,17 @@
   if (!S || !box || !bar) return;
   const text = document.getElementById("lg-text"), name = document.getElementById("lg-name");
   const INFO = {
-    all: ["ทั้งหมด {n} รายการค่ะ! กดปุ่มด้านล่างเพื่อเลือกดูได้เลย: ใบประกาศ หรือ Test score (ผลสอบ)",
-      "All {n} items! Tap a button below to pick: Certificates or Test score."],
+    all: ["ทั้งหมด {n} รายการค่ะ! กดปุ่มด้านล่างเพื่อเลือกดูได้เลย: ใบประกาศ, Test score (ผลสอบ) หรือแลกเปลี่ยนต่างประเทศ",
+      "All {n} items! Tap a button below to pick: Certificates, Test score or International Exchange."],
     cert: ["ใบประกาศ ({n} ใบ): จากหลักสูตรและการอบรม เช่น PLC ระดับ 1, IoT อุตสาหกรรม, Generative AI, ภัยไซเบอร์ และการใช้ AI ทำงานค่ะ",
       "Certificates ({n}): from courses and training such as PLC Level 1, industrial IoT, Generative AI, cyber security and AI at work."],
     score: ["Test score ({n}): ผลคะแนนสอบภาษาอังกฤษ TOEIC Listening & Reading ค่ะ",
       "Test score ({n}): the TOEIC Listening & Reading English test result."],
+    exchange: ["แลกเปลี่ยนต่างประเทศ ({n}): ได้รับคัดเลือกไป Asia Student Workshop ที่ Chiba University ประเทศญี่ปุ่น พร้อมทุน JASSO ค่ะ",
+      "International Exchange ({n}): accepted to the Asia Student Workshop at Chiba University, Japan, with a JASSO scholarship."],
   };
   const list = typeof CERTS !== "undefined" ? CERTS : [];
-  const count = k => k === "all" ? list.length : list.filter(c => (c.kind === "score" ? "score" : "cert") === k).length;
+  const count = k => k === "all" ? list.length : list.filter(c => (c.kind || "cert") === k).length;
   const current = () => { const b = bar.querySelector('[aria-pressed="true"]'); return b ? b.dataset.cf : "all"; };
   let shown = null;
   function say(k) {

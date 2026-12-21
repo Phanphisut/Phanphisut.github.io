@@ -208,7 +208,13 @@ const PORTFOLIO_PAGES = ["projects/14", "projects/15", "projects/portfolio", "pr
 
 // เรียงจากใหม่ไปเก่า  img = ชื่อไฟล์ใน images/certificates/
 // kind: "score" = ผลสอบ แสดงในหัวข้อ Test score เหนือใบประกาศ (ยังนับรวมใน LV เหมือนใบประกาศ)
+// kind: "exchange" = แลกเปลี่ยนต่างประเทศ  drive = ปุ่ม Google Drive (ไม่ใส่ก็ได้)
 const CERTS = [
+  { img: "exchange-1", d: "2026-11-30", kind: "exchange",
+    title: "Asia Student Workshop on Information & Image Sciences · Chiba University",
+    note: ["ได้รับคัดเลือกเข้าร่วม 27 ก.พ. – 16 มี.ค. 2027 ที่ประเทศญี่ปุ่น · ทุน JASSO 80,000 เยน", "Accepted to attend in Japan, 27 Feb – 16 Mar 2027 · JASSO scholarship ¥80,000"],
+    issuer: ["Graduate School of Science and Engineering, Chiba University ประเทศญี่ปุ่น", "Graduate School of Science and Engineering, Chiba University, Japan"],
+    drive: "https://drive.google.com/drive/folders/1Wum0AKdTnrv1_hccRMj_dMwRW7-nQn1-?usp=sharing" },
   { img: "cert-9", d: "2026-10-17", kind: "score",
     title: "TOEIC Listening & Reading · 450",
     note: ["คะแนนรวม 450 · Listening 295 · Reading 155", "Total 450 · Listening 295 · Reading 155"],
@@ -314,6 +320,7 @@ const I18N = {
   "certs.sub": ["ใบรับรองจากหลักสูตรและการอบรม", "Certificates from courses and training"],
   "certs.unlocked": ["ปลดล็อกความสำเร็จ!", "Achievement unlocked!"],
   "scores.title": ["Test score", "Test score"], "scores.kicker": ["ผลสอบ", "Test result"],
+  "exch.title": ["แลกเปลี่ยนต่างประเทศ", "International Exchange"], "exch.kicker": ["แลกเปลี่ยนต่างประเทศ", "International exchange"],
   "view": ["ดูภาพ", "View"], "close": ["ปิด", "Close"], "page": ["หน้าพอร์ต", "Portfolio page"],
   "now": ["ปัจจุบัน", "Present"],
   "visits": ["ผู้เข้าชม", "VISITORS"],

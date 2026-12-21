@@ -34,7 +34,7 @@
       `กิจกรรม ${A.length} รายการ (ล่าสุด):`,
       ...A.slice(0, 10).map(a => `- ${a.d} ${L(a.title)}`),
       `ใบประกาศและผลสอบ ${C.length} รายการ:`,
-      ...C.map(c => `- ${c.d} ${L(c.title)}${c.kind === "score" ? " (ผลสอบ)" : ""}${c.note ? " · " + L(c.note) : ""}`),
+      ...C.map(c => `- ${c.d} ${L(c.title)}${c.kind === "score" ? " (ผลสอบ)" : c.kind === "exchange" ? " (แลกเปลี่ยนต่างประเทศ)" : ""}${c.note ? " · " + L(c.note) : ""}`),
       ...(typeof GAMES !== "undefined" ? [`ความสำเร็จเกม (Steam 100%) ${GAMES.length} เกม:`,
         ...GAMES.map(g => `- ${g.d} ${g.name} · ${g.ach} achievements${g.hrs != null ? ` · ${g.hrs} ชม.` : ""}`)] : []),
     ].join("\n");
