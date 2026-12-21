@@ -82,8 +82,12 @@ const PROJECTS = [
            "ED-IOT-01 kit: Mitsubishi PLC programming in GX Works3, HMI screens in GT Designer, inverter motor speed control and IoT data links."] },
 ];
 
-// type: work = ทำงาน, teach = สอน/สตาฟ, train = อบรม, event = กิจกรรม  (เรียงจากใหม่ไปเก่า)
+// type: work = ทำงาน, teach = สอน/สตาฟ, train = อบรม, event = กิจกรรม, exchange = แลกเปลี่ยน  (เรียงจากใหม่ไปเก่า)
 const ACTIVITIES = [
+  { d: "2027-02/2027-03", type: "exchange", img: "a-exchange", page: "activities/exchange", title: ["Exchange Program · Chiba University ประเทศญี่ปุ่น", "Exchange Program · Chiba University, Japan"],
+    drive: "https://drive.google.com/drive/folders/1FZDgBJGYctQH-_y4Ge_Nq1kCmeyKBlVy?usp=drive_link",
+    desc: ["โครงการแลกเปลี่ยน Asia Student Workshop on Information & Image Sciences ที่ Chiba University ประเทศญี่ปุ่น 27 ก.พ. – 16 มี.ค. 2027 ได้รับทุน JASSO ดูภาพและเอกสารทั้งหมดได้ใน Google Drive",
+           "Exchange program: the Asia Student Workshop on Information & Image Sciences at Chiba University, Japan, 27 Feb – 16 Mar 2027, with a JASSO scholarship. All photos and documents are on Google Drive."] },
   { d: "2026-11-12", type: "teach", img: "a-airschool-tu", page: "activities/airschool-tu", title: ["Air School · โรงเรียนเตรียมอุดม สกลนคร", "Air School · Triam Udom School, Sakon Nakhon"],
     drive: "https://drive.google.com/drive/folders/1Ku5AmlaJ7_LrA2PbL4r9XN13PhlH-ubI?usp=sharing",
     desc: ["สตาฟกิจกรรม Air School ต้อนรับนักเรียนจากโรงเรียนเตรียมอุดม สกลนคร แนะนำการทำงานของโดรนและดูแลกิจกรรมภาคปฏิบัติ ดูภาพบรรยากาศทั้งหมดได้ใน Google Drive",
@@ -310,10 +314,10 @@ const I18N = {
   "repos.live": ["ดึงจาก GitHub แบบสด", "Live from GitHub"],
   "repos.offline": ["ใช้ข้อมูลที่บันทึกไว้ (เชื่อมต่อ GitHub ไม่ได้)", "Showing saved data (GitHub unavailable)"],
   "repos.nodesc": ["ยังไม่มีคำอธิบาย", "No description yet"],
-  "activities.sub": ["บันทึกเควสต์: งาน อบรม การสอน กิจกรรม และความสำเร็จเกม", "Quest log: work, training, teaching, events and game achievements"],
+  "activities.sub": ["บันทึกเควสต์: งาน อบรม การสอน กิจกรรม แลกเปลี่ยน และความสำเร็จเกม", "Quest log: work, training, teaching, events, exchange and game achievements"],
   "activities.log": ["ไทม์ไลน์", "Timeline"],
   "activities.pages": ["หน้าพอร์ตฉบับเต็ม", "Full portfolio pages"],
-  "f.all": ["ทั้งหมด", "All"], "f.work": ["ทำงาน", "Work"], "f.teach": ["สอน / สตาฟ", "Teaching / Staff"], "f.train": ["อบรม", "Training"], "f.event": ["กิจกรรม", "Events"], "f.game": ["ความสำเร็จเกม", "Game Achievement"],
+  "f.all": ["ทั้งหมด", "All"], "f.work": ["ทำงาน", "Work"], "f.teach": ["สอน / สตาฟ", "Teaching / Staff"], "f.train": ["อบรม", "Training"], "f.event": ["กิจกรรม", "Events"], "f.exchange": ["แลกเปลี่ยน", "Exchange"], "f.game": ["ความสำเร็จเกม", "Game Achievement"],
   "game.perfect": ["ปลดล็อกครบ 100%", "100% complete"], "game.ach": ["{n} achievements", "{n} achievements"], "game.ach1": ["{n} achievement", "{n} achievement"], "game.hrs": ["เล่นทั้งหมด {n} ชม.", "{n} hrs played"], "game.min": ["เล่นทั้งหมด {n} นาที", "{n} min played"],
   "game.trophies": ["ดูถ้วยรางวัลทั้งหมด ({n})", "Show all trophies ({n})"], "game.locked": ["ยังไม่ปลดล็อก", "Locked"],
   "game.loading": ["กำลังโหลดถ้วยรางวัล...", "Loading trophies..."], "game.loadfail": ["โหลดถ้วยรางวัลไม่สำเร็จ", "Could not load trophies"],

@@ -134,8 +134,8 @@
   if (!S || !box || !bar) return;
   const text = document.getElementById("lg-text"), name = document.getElementById("lg-name");
   const INFO = {
-    all: ["ทั้งหมด {n} รายการค่ะ! กดปุ่มหมวดด้านล่างเพื่อเลือกดูได้เลย: ทำงาน, สอน / สตาฟ, อบรม, กิจกรรม และความสำเร็จเกม",
-      "All {n} entries! Tap a category below to narrow it down: Work, Teaching / Staff, Training, Events and Game Achievement."],
+    all: ["ทั้งหมด {n} รายการค่ะ! กดปุ่มหมวดด้านล่างเพื่อเลือกดูได้เลย: ทำงาน, สอน / สตาฟ, อบรม, กิจกรรม, แลกเปลี่ยน และความสำเร็จเกม",
+      "All {n} entries! Tap a category below to narrow it down: Work, Teaching / Staff, Training, Events, Exchange and Game Achievement."],
     work: ["ทำงาน ({n} รายการ): งานประจำ ตอนนี้เป็น R&D Software / Hardware Engineer ที่ SoT และเคยเป็น IT Support ที่ Baan Klong Cake ค่ะ",
       "Work ({n}): jobs, currently R&D Software / Hardware Engineer at SoT, and before that IT Support at Baan Klong Cake."],
     teach: ["สอน / สตาฟ ({n} รายการ): เป็นวิทยากรและสตาฟ สอนโดรน Hula, STEM workshop และงาน Air School ค่ะ",
@@ -144,6 +144,8 @@
       "Training ({n}): extra courses such as PLC, IoT, Generative AI, Cyber Security, Computer Vision and fiber optics."],
     event: ["กิจกรรม ({n} รายการ): งานอีเวนต์ เช่น ต้อนรับนักศึกษา Chiba University, AI Solutions และ Youth Innovation Project ค่ะ",
       "Events ({n}): events like hosting Chiba University students, AI Solutions and the Youth Innovation Project."],
+    exchange: ["แลกเปลี่ยน ({n} รายการ): โครงการแลกเปลี่ยนต่างประเทศ Asia Student Workshop ที่ Chiba University ประเทศญี่ปุ่น พร้อมทุน JASSO ค่ะ",
+      "Exchange ({n}): international exchange, the Asia Student Workshop at Chiba University, Japan, with a JASSO scholarship."],
     game: ["ความสำเร็จเกม ({n} เกม): เกมบน Steam ที่เก็บถ้วยรางวัลครบ 100% แล้ว มีวันเวลาที่ปลดล็อกครบ ชั่วโมงที่เล่น และกดดูถ้วยรางวัลทุกอันได้ค่ะ",
       "Game Achievement ({n} games): Steam games with every achievement unlocked, showing when 100% was reached and hours played. Open the trophy list to see every achievement."],
   };
