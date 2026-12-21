@@ -656,7 +656,8 @@
   }
 
   // หมวดหมู่หน้าใบประกาศ: ทั้งหมด / ใบประกาศ / Test score / แลกเปลี่ยนต่างประเทศ (ตาม kind: "score" / "exchange", ไม่ใส่ = ใบประกาศ)
-  let certFilter = "all";
+  // certificates.html#exchange เปิดหมวดนั้นทันที (ลิงก์จากไฮไลต์หน้าแรก)
+  let certFilter = ["cert", "score", "exchange"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "all";
   function renderCerts() {
     document.querySelectorAll("#cert-filters [data-cf]").forEach(b => b.setAttribute("aria-pressed", b.dataset.cf === certFilter));
     const list = CERTS.filter(c => certFilter === "all" || (c.kind || "cert") === certFilter);
@@ -685,6 +686,50 @@
     const lines = L(I18N.splash);
     document.getElementById("splash").textContent = lines[Math.floor(Math.random() * lines.length)];
     renderStats();
+    renderHighlights();
+  }
+
+  // ไฮไลต์หน้าแรก: หมวดละ 1 อันจาก HIGHLIGHTS (data.js) การ์ดกดดูภาพได้ และมีปุ่มไปหน้าหมวดนั้น
+  function renderHighlights() {
+    const el = document.getElementById("highlights");
+    if (!el || typeof HIGHLIGHTS === "undefined") return;
+    const cards = HIGHLIGHTS.map(h => {
+      if (h.kind === "project") {
+        const i = PROJECTS.findIndex(p => p.title === h.ref), p = PROJECTS[i]; if (!p) return null;
+        return { kick: T("nav.projects"), color: "#3b6bd3", img: TH(p.img), full: TH(p.img), title: p.title, desc: L(p.desc),
+          act: `<button class="btn" type="button" data-proj="${i}">${esc(T("item.details"))}</button>` };
+      }
+      if (h.kind === "activity") {
+        const a = ACTIVITIES.find(x => x.img === h.ref); if (!a) return null;
+        return { kick: T("nav.activities"), color: ACT_COLORS[a.type] || "#8e44ad", img: TH(a.img), full: IMG(a.page), title: L(a.title), when: fmtD(a.d), desc: L(a.desc),
+          act: `<a class="btn" href="activities.html#${a.type}">${esc(T("hl.more"))} →</a>` };
+      }
+      if (h.kind === "game") {
+        const g = GAME_LIST.find(x => x.app === h.ref); if (!g) return null;
+        const desc = [T("game.perfect"), T(g.ach === 1 ? "game.ach1" : "game.ach").replace("{n}", g.ach), T("game.hrs").replace("{n}", g.hrs)].join(" · ");
+        return { kick: T("f.game"), color: ACT_COLORS.game, img: `images/games/${g.app}.jpg`, full: `images/games/${g.app}.jpg`, title: g.name, when: fmtD(g.d), desc,
+          act: `<a class="btn" href="activities.html#game">${esc(T("hl.more"))} →</a>` };
+      }
+      if (h.kind === "cert") {
+        const c = CERTS.find(x => x.img === h.ref); if (!c) return null;
+        const src = `images/certificates/${c.img}.jpg`;
+        return { kick: T("nav.certs"), color: "#b8860b", img: src, full: src, title: L(c.title), when: fmtD(c.d), desc: [c.note && L(c.note), L(c.issuer)].filter(Boolean).join(" · "), doc: true,
+          act: `<a class="btn" href="certificates.html${c.kind ? "#" + c.kind : ""}">${esc(T("hl.more"))} →</a>` };
+      }
+      return null;
+    }).filter(Boolean);
+    groups.hl = cards.map(c => ({ src: c.full, cap: c.title }));
+    el.innerHTML = cards.map((c, i) => `
+      <article class="hl panel" style="--c:${c.color}">
+        <span class="hl-kick">★ ${esc(c.kick)}</span>
+        <div class="hl-shot${c.doc ? " doc" : ""}">${shotBtn(c.img, c.title, "hl", i)}</div>
+        <div class="hl-body">
+          ${c.when ? `<span class="when">${esc(c.when)}</span>` : ""}
+          <h3>${esc(c.title)}</h3>
+          <p>${esc(c.desc)}</p>
+          <div class="actions">${c.act}</div>
+        </div>
+      </article>`).join("");
   }
 
   /* career rank from total LV: projects + activities + certificates + 1 per 5 game achievements (rounded down) */

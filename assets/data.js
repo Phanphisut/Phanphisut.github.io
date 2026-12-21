@@ -278,6 +278,15 @@ const CERTS = [
     issuer: ["11th International STEM Education Conference 2026 · มหาวิทยาลัยราชภัฏสวนสุนันทา", "11th International STEM Education Conference 2026 · Suan Sunandha Rajabhat University"] },
 ];
 
+// ไฮไลต์หน้าแรก (ต่อจากสเตตัสตัวละคร): เลือกเด่นหมวดละ 1 อัน ดึงข้อมูลจากรายการด้านบนตามชื่อ/รูป
+//   project = title ใน PROJECTS, activity = img ใน ACTIVITIES, game = app ใน GAMES, cert = img ใน CERTS
+const HIGHLIGHTS = [
+  { kind: "project", ref: "Swarm Lab · Hula Drone Swarm" },
+  { kind: "activity", ref: "a-chiba" },
+  { kind: "game", ref: 1693980 },
+  { kind: "cert", ref: "exchange-1" },
+];
+
 // ข้อมูลสำรอง ใช้เมื่อเรียก GitHub API ไม่ได้
 const FALLBACK_REPOS = [
   { name: "DronePhad_Finished", description: null, language: null, html_url: "https://github.com/Phanphisut/DronePhad_Finished", updated_at: "2026-08-20T20:08:44Z", stargazers_count: 0 },
@@ -301,6 +310,7 @@ const I18N = {
           "Hi! I'm Phanphisut. I work on drones, computer vision and IoT, currently as an R&D Engineer at SoT (STEAM of Things). Use the menu above or the hotbar below to see my projects, activities and certificates, and reach me through any channel."],
   "xp.note": ["ผลงาน + กิจกรรม + ใบประกาศ + ความสำเร็จเกม ÷ 5", "projects + activities + certificates + game achievements ÷ 5"],
   "stats.title": ["สเตตัสตัวละคร", "Character stats"],
+  "hl.title": ["ไฮไลต์", "Highlights"], "hl.more": ["ดูเพิ่ม", "View more"],
   "stats.class": ["อาชีพ: R&D Engineer · สายโดรน AI และ IoT", "Class: R&D Engineer · Drones, AI & IoT"],
   "stats.step": ["ขั้น", "Tier"],
   "stats.next": ["อีก {n} ชิ้น ถึงขั้นถัดไป ({t})", "{n} more to next tier ({t})"],
