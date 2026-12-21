@@ -84,10 +84,10 @@ const PROJECTS = [
 
 // type: work = ทำงาน, teach = สอน/สตาฟ, train = อบรม, event = กิจกรรม, exchange = แลกเปลี่ยน  (เรียงจากใหม่ไปเก่า)
 const ACTIVITIES = [
-  { d: "2026-11-30", type: "exchange", img: "a-exchange", page: "activities/exchange", title: ["Exchange Program · Chiba University ประเทศญี่ปุ่น", "Exchange Program · Chiba University, Japan"],
+  { d: "2026-11-30", type: "exchange", img: "a-exchange", page: "activities/exchange", title: ["สมัครชิงทุนโครงการแลกเปลี่ยน · Chiba University ประเทศญี่ปุ่น", "Exchange Scholarship Application · Chiba University, Japan"],
     drive: "https://drive.google.com/drive/folders/1FZDgBJGYctQH-_y4Ge_Nq1kCmeyKBlVy?usp=drive_link",
-    desc: ["โครงการแลกเปลี่ยน Asia Student Workshop on Information & Image Sciences ที่ Chiba University ประเทศญี่ปุ่น 27 ก.พ. – 16 มี.ค. 2027 ได้รับทุน JASSO ดูภาพและเอกสารทั้งหมดได้ใน Google Drive",
-           "Exchange program: the Asia Student Workshop on Information & Image Sciences at Chiba University, Japan, 27 Feb – 16 Mar 2027, with a JASSO scholarship. All photos and documents are on Google Drive."] },
+    desc: ["สมัครเข้าแข่งขันชิงทุนโครงการแลกเปลี่ยน Asia Student Workshop on Information & Image Sciences ที่มหาวิทยาลัยชิบะ (Chiba University) ประเทศญี่ปุ่น ดูภาพและเอกสารทั้งหมดได้ใน Google Drive",
+           "Applied and competed for a scholarship to the Asia Student Workshop on Information & Image Sciences exchange program at Chiba University, Japan. All photos and documents are on Google Drive."] },
   { d: "2026-11-12", type: "teach", img: "a-airschool-tu", page: "activities/airschool-tu", title: ["Air School · โรงเรียนเตรียมอุดม สกลนคร", "Air School · Triam Udom School, Sakon Nakhon"],
     drive: "https://drive.google.com/drive/folders/1Ku5AmlaJ7_LrA2PbL4r9XN13PhlH-ubI?usp=sharing",
     desc: ["สตาฟกิจกรรม Air School ต้อนรับนักเรียนจากโรงเรียนเตรียมอุดม สกลนคร แนะนำการทำงานของโดรนและดูแลกิจกรรมภาคปฏิบัติ ดูภาพบรรยากาศทั้งหมดได้ใน Google Drive",

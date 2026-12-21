@@ -144,8 +144,8 @@
       "Training ({n}): extra courses such as PLC, IoT, Generative AI, Cyber Security, Computer Vision and fiber optics."],
     event: ["กิจกรรม ({n} รายการ): งานอีเวนต์ เช่น ต้อนรับนักศึกษา Chiba University, AI Solutions และ Youth Innovation Project ค่ะ",
       "Events ({n}): events like hosting Chiba University students, AI Solutions and the Youth Innovation Project."],
-    exchange: ["แลกเปลี่ยน ({n} รายการ): โครงการแลกเปลี่ยนต่างประเทศ Asia Student Workshop ที่ Chiba University ประเทศญี่ปุ่น พร้อมทุน JASSO ค่ะ",
-      "Exchange ({n}): international exchange, the Asia Student Workshop at Chiba University, Japan, with a JASSO scholarship."],
+    exchange: ["แลกเปลี่ยน ({n} รายการ): สมัครเข้าแข่งขันชิงทุนโครงการแลกเปลี่ยนที่มหาวิทยาลัยชิบะ ประเทศญี่ปุ่นค่ะ",
+      "Exchange ({n}): applying and competing for an exchange program scholarship at Chiba University, Japan."],
     game: ["ความสำเร็จเกม ({n} เกม): เกมบน Steam ที่เก็บถ้วยรางวัลครบ 100% แล้ว มีวันเวลาที่ปลดล็อกครบ ชั่วโมงที่เล่น และกดดูถ้วยรางวัลทุกอันได้ค่ะ",
       "Game Achievement ({n} games): Steam games with every achievement unlocked, showing when 100% was reached and hours played. Open the trophy list to see every achievement."],
   };
