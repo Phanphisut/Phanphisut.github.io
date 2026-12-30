@@ -84,6 +84,10 @@ const PROJECTS = [
 
 // type: work = ทำงาน, teach = สอน/สตาฟ, train = อบรม, event = กิจกรรม, exchange = แลกเปลี่ยน  (เรียงจากใหม่ไปเก่า)
 const ACTIVITIES = [
+  { d: "2026-12-02/4", type: "boi", batch: 14, img: "a-boi-14", page: "activities/boi-14", title: ["อบรม BOI รุ่นที่ 14 (นิสิต/นักศึกษา/ม.เกษตรสกลนคร)", "BOI Training · Batch 14 (University Students · Kasetsart University, Sakon Nakhon)"],
+    drive: "https://drive.google.com/drive/folders/1PRdLTEr1cJwHtHttiq9AGhjY7D-xNCuw?usp=sharing",
+    desc: ["ทีมงานอบรมหลักสูตรปัญญาประดิษฐ์ (AI) บนอุปกรณ์โดรนและไอโอทีขั้นสูง โครงการ BOI รุ่นที่ 14 จากทั้งหมด 22 รุ่น 3 วัน ผู้เรียนได้ลงมือเขียนโปรแกรม AI ควบคุมโดรนและอุปกรณ์ IoT ดูภาพทั้งหมดได้ใน Google Drive",
+           "Training team for the BOI advanced course on AI for drones and IoT, batch 14 of 22: three days of hands-on AI programming for drones and IoT devices. All photos are on Google Drive."] },
   { d: "2026-11-28/29", type: "boi", batch: 13, img: "a-boi-13", page: "activities/boi-13", title: ["อบรม BOI รุ่นที่ 13 (นิสิต/นักศึกษา/ม.อุบลราชธานี)", "BOI Training · Batch 13 (University Students · Ubon Ratchathani University)"],
     drive: "https://drive.google.com/drive/folders/1MozeZTA083xdZBM_lXsBcxT-jK6FAwa5?usp=sharing",
     desc: ["ทีมงานอบรมหลักสูตรปัญญาประดิษฐ์ (AI) บนอุปกรณ์โดรนและไอโอทีขั้นสูง โครงการ BOI รุ่นที่ 13 จากทั้งหมด 22 รุ่น 2 วัน ผู้เรียนได้ลงมือเขียนโปรแกรม AI ควบคุมโดรนและอุปกรณ์ IoT ดูภาพทั้งหมดได้ใน Google Drive",
