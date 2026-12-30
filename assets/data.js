@@ -232,6 +232,7 @@ const ACTIVITIES = [
 // d / t = วันเวลาที่ได้ achievement สุดท้ายครบ 100% (เวลาไทย)  ach = จำนวน achievement  hrs = ชั่วโมงที่เล่นทั้งหมด (จากหน้าเกมของ Steam)
 const STEAM_PROFILE = "https://steamcommunity.com/profiles/76561199500323364";
 const GAMES = [
+  { app: 953490, name: "CARRION", d: "2026-12-30", t: "17:14", ach: 21, hrs: 4.8 },
   { app: 3527290, name: "PEAK", d: "2026-12-29", t: "03:45", ach: 64, hrs: 52 },
   { app: 1035510, name: "Ultimate Zombie Defense", d: "2026-09-01", t: "19:21", ach: 12, hrs: 3.6 },
   { app: 1544020, name: "The Callisto Protocol", d: "2026-07-10", t: "00:07", ach: 46, hrs: 19.8 },
