@@ -88,7 +88,7 @@ const ACTIVITIES = [
     drive: "https://drive.google.com/drive/folders/1i5y-ECvHEdavjCNOIHEOGKIRaP8XwjSk?usp=drive_link",
     desc: ["ซ่อมบำรุงชุดฝึกโดรนที่ใช้สอน ฝึกบัดกรีสายไฟและจุดต่อบนบอร์ดให้แน่นและสะอาด ถอดเปลี่ยนและต่อสายมอเตอร์ให้หมุนถูกทิศทาง ตรวจหาจุดเสียบนบอร์ดควบคุม แก้จุดบัดกรีหลุดหรือลัดวงจร แล้วทดสอบมอเตอร์และระบบไฟจนโดรนกลับมาบินได้ ดูภาพทั้งหมดได้ใน Google Drive",
            "Repairing the drone training kits used in class: practising clean, solid soldering on wires and board pads, replacing motors and wiring them to spin the right way, tracking down faults on the flight controller board, fixing cold joints and shorts, then testing the motors and power system until the drones fly again. All photos are on Google Drive."] },
-  { d: "2026-11-19/21", type: "boi", batch: 12, img: "a-boi-12", page: "activities/boi-12", title: ["อบรม BOI รุ่นที่ 12 (รุ่นนิสิต/นักศึกษา)", "BOI Training · Batch 12 (University Students)"],
+  { d: "2026-11-19/21", type: "boi", batch: 12, img: "a-boi-12", page: "activities/boi-12", title: ["อบรม BOI รุ่นที่ 12 (นิสิต/นักศึกษา/ม.รังสิต)", "BOI Training · Batch 12 (University Students · Rangsit University)"],
     drive: "https://drive.google.com/drive/folders/15ZnaJW-NNNcpGj8ULhT3KTeOta7orMwp?usp=sharing",
     desc: ["ทีมงานอบรมหลักสูตรปัญญาประดิษฐ์ (AI) บนอุปกรณ์โดรนและไอโอทีขั้นสูง โครงการ BOI รุ่นที่ 12 จากทั้งหมด 22 รุ่น 3 วัน ผู้เรียนได้ลงมือเขียนโปรแกรม AI ควบคุมโดรนและอุปกรณ์ IoT ดูภาพทั้งหมดได้ใน Google Drive",
            "Training team for the BOI advanced course on AI for drones and IoT, batch 12 of 22: three days of hands-on AI programming for drones and IoT devices. All photos are on Google Drive."] },
