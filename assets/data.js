@@ -84,6 +84,10 @@ const PROJECTS = [
 
 // type: work = ทำงาน, teach = สอน/สตาฟ, train = อบรม, event = กิจกรรม, exchange = แลกเปลี่ยน  (เรียงจากใหม่ไปเก่า)
 const ACTIVITIES = [
+  { d: "2026-12-26/27", type: "teach", img: "a-airschool-visut", page: "activities/airschool-visut", title: ["Air School · โรงเรียนวิสุทธรังษี", "Air School · Visuttharangsi School"],
+    drive: "https://drive.google.com/drive/folders/1Th_fWpqZPnqNn8lOgT6kKXT7STYooR6O?usp=sharing",
+    desc: ["สตาฟกิจกรรม Air School ค่าย Future City Innovation Camp ของโรงเรียนวิสุทธรังษี ที่กาญจนบุรี สอนใช้ Arduino UNO และเซนเซอร์ เขียนโปรแกรมทำโปรเจกต์เมืองอัจฉริยะ (Smart City) ดูภาพบรรยากาศทั้งหมดได้ใน Google Drive",
+           "Staff for Air School's Future City Innovation Camp with Visuttharangsi School in Kanchanaburi: teaching Arduino UNO and sensors, and coding smart-city projects. All photos are on Google Drive."] },
   { d: "2026-12-19/21", type: "boi", batch: 17, img: "a-boi-17", page: "activities/boi-17", title: ["อบรม BOI รุ่นที่ 17 (นิสิต/นักศึกษา/ราชมงคลกรุงเทพ)", "BOI Training · Batch 17 (University Students · Rajamangala University of Technology Krungthep)"],
     drive: "https://drive.google.com/drive/folders/1Y9D4B7KqTOqUVNzZE0GeZ3zGwb-nXhBP?usp=sharing",
     desc: ["ทีมงานอบรมหลักสูตรปัญญาประดิษฐ์ (AI) บนอุปกรณ์โดรนและไอโอทีขั้นสูง โครงการ BOI รุ่นที่ 17 จากทั้งหมด 22 รุ่น 3 วัน ผู้เรียนได้ลงมือเขียนโปรแกรม AI ควบคุมโดรนและอุปกรณ์ IoT ดูภาพทั้งหมดได้ใน Google Drive",
