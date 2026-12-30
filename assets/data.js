@@ -84,6 +84,10 @@ const PROJECTS = [
 
 // type: work = ทำงาน, teach = สอน/สตาฟ, train = อบรม, event = กิจกรรม, exchange = แลกเปลี่ยน  (เรียงจากใหม่ไปเก่า)
 const ACTIVITIES = [
+  { d: "2026-11-28/29", type: "boi", batch: 13, img: "a-boi-13", page: "activities/boi-13", title: ["อบรม BOI รุ่นที่ 13 (นิสิต/นักศึกษา/ม.อุบลราชธานี)", "BOI Training · Batch 13 (University Students · Ubon Ratchathani University)"],
+    drive: "https://drive.google.com/drive/folders/1MozeZTA083xdZBM_lXsBcxT-jK6FAwa5?usp=sharing",
+    desc: ["ทีมงานอบรมหลักสูตรปัญญาประดิษฐ์ (AI) บนอุปกรณ์โดรนและไอโอทีขั้นสูง โครงการ BOI รุ่นที่ 13 จากทั้งหมด 22 รุ่น 2 วัน ผู้เรียนได้ลงมือเขียนโปรแกรม AI ควบคุมโดรนและอุปกรณ์ IoT ดูภาพทั้งหมดได้ใน Google Drive",
+           "Training team for the BOI advanced course on AI for drones and IoT, batch 13 of 22: two days of hands-on AI programming for drones and IoT devices. All photos are on Google Drive."] },
   { d: "2026-11-24", type: "train", img: "a-drone-repair", page: "activities/drone-repair", title: ["ซ่อมชุดฝึกโดรน", "Drone Training Kit Repair"],
     drive: "https://drive.google.com/drive/folders/1i5y-ECvHEdavjCNOIHEOGKIRaP8XwjSk?usp=drive_link",
     desc: ["ซ่อมบำรุงชุดฝึกโดรนที่ใช้สอน ฝึกบัดกรีสายไฟและจุดต่อบนบอร์ดให้แน่นและสะอาด ถอดเปลี่ยนและต่อสายมอเตอร์ให้หมุนถูกทิศทาง ตรวจหาจุดเสียบนบอร์ดควบคุม แก้จุดบัดกรีหลุดหรือลัดวงจร แล้วทดสอบมอเตอร์และระบบไฟจนโดรนกลับมาบินได้ ดูภาพทั้งหมดได้ใน Google Drive",
