@@ -590,7 +590,7 @@
     const app = box.dataset.app, ol = box.querySelector("ol"); if (ol.dataset.done) return;
     if (!gameAch) {
       ol.innerHTML = `<li class="tr-msg">${esc(T("game.loading"))}</li>`;
-      fetch("assets/game-ach.json?v=" + "202612301845").then(r => r.json()).then(j => { gameAch = j; fillTrophies(box); })
+      fetch("assets/game-ach.json?v=" + "202612301900").then(r => r.json()).then(j => { gameAch = j; fillTrophies(box); })
         .catch(() => { ol.innerHTML = `<li class="tr-msg">${esc(T("game.loadfail"))}</li>`; });
       return;
     }
