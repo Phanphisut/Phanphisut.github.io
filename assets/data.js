@@ -84,6 +84,10 @@ const PROJECTS = [
 
 // type: work = ทำงาน, teach = สอน/สตาฟ, train = อบรม, event = กิจกรรม, exchange = แลกเปลี่ยน  (เรียงจากใหม่ไปเก่า)
 const ACTIVITIES = [
+  { d: "2026-12-31", type: "train", img: "a-rpi-ubuntu", page: "activities/rpi-ubuntu", title: ["ลง Linux Ubuntu ใน Raspberry Pi 4", "Installing Ubuntu Linux on Raspberry Pi 4"],
+    drive: "https://drive.google.com/drive/folders/13P_KUqY_sBWqlWN_5aXvNU4LP3hC3v_a?usp=drive_link",
+    desc: ["ติดตั้งระบบปฏิบัติการ Linux Ubuntu ลงบน Raspberry Pi 4 Model B เตรียมพร้อมใช้งานร่วมกับโมดูลกล้อง Raspberry Pi Camera บอร์ดขับเซอร์โว PCA9685 16 ช่อง และเซอร์โว SG90/MG90S ดูภาพทั้งหมดได้ใน Google Drive",
+           "Installing Ubuntu Linux on a Raspberry Pi 4 Model B and getting it ready to work with a Raspberry Pi Camera module, a 16-channel PCA9685 servo driver and SG90/MG90S servos. All photos are on Google Drive."] },
   { d: "2026-12-26/27", type: "teach", img: "a-airschool-visut", page: "activities/airschool-visut", title: ["Air School · โรงเรียนวิสุทธรังษี", "Air School · Visuttharangsi School"],
     drive: "https://drive.google.com/drive/folders/1Th_fWpqZPnqNn8lOgT6kKXT7STYooR6O?usp=sharing",
     desc: ["สตาฟกิจกรรม Air School ค่าย Future City Innovation Camp ของโรงเรียนวิสุทธรังษี ที่กาญจนบุรี สอนใช้ Arduino UNO และเซนเซอร์ เขียนโปรแกรมทำโปรเจกต์เมืองอัจฉริยะ (Smart City) ดูภาพบรรยากาศทั้งหมดได้ใน Google Drive",
