@@ -135,8 +135,8 @@
   const INFO = {
     all: ["ผลงานทั้งหมด {n} ชิ้นค่ะ! กดปุ่มหมวดด้านล่างเพื่อเลือกดูได้เลย: โปรเจกต์ ป.ตรี, Agentic AI, Drone, Embedded, PLC และ Dev",
       "All {n} projects! Tap a category below to narrow it down: Bachelor's projects, Agentic AI, Drone, Embedded, PLC and Dev."],
-    degree: ["โปรเจกต์ ป.ตรี ({n} ชิ้น): งานหลักตอนเรียนปริญญาตรี อย่างสถานีทดสอบโดรน DCATS และเกมทีม AI agent PHAD Company ค่ะ",
-      "Bachelor's projects ({n}): the main work from my degree, like the DCATS drone test station and the PHAD Company AI agent game."],
+    degree: ["โปรเจกต์ ป.ตรี ({n} ชิ้น): งานหลักตอนเรียนปริญญาตรี อย่างสถานีทดสอบโดรน DCATS แดชบอร์ดหัวหุ่นยนต์ InMoov และเกมทีม AI agent PHAD Company ค่ะ",
+      "Bachelor's projects ({n}): the main work from my degree, like the DCATS drone test station, the InMoov robot head dashboard and the PHAD Company AI agent game."],
     agentic: ["Agentic AI ({n} ชิ้น): งานที่มีทีม AI agent ช่วยคิดและลงมือทำงานเองได้ อย่าง PHAD Company ค่ะ",
       "Agentic AI ({n}): work where a team of AI agents plans and gets things done on its own, like PHAD Company."],
     drone: ["Drone ({n} ชิ้น): โดรนและ UAV ทั้งบินด้วยท่ามือ สั่งด้วยคีย์บอร์ด ฝูงโดรน ไปจนถึงสร้างโดรนเองค่ะ",
